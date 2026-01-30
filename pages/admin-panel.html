@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Hospital Management</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>CityCare+</h1>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="patient-registration.html">Registration</a>
+            <a href="doctor-schedules.html">Schedules</a>
+            <a href="appointment-booking.html">Booking</a>
+            <a href="admin-panel.html">Admin</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Admin Panel</h2>
+        <h3>Add Doctor</h3>
+        <form id="doctorForm">
+            <label for="docName">Name:</label>
+            <input type="text" id="docName" required>
+            <label for="specialty">Specialty:</label>
+            <input type="text" id="specialty" required>
+            <label for="schedule">Schedule:</label>
+            <input type="text" id="schedule" placeholder="e.g. Mon-Fri 9am-5pm" required>
+            <button type="submit">Add Doctor</button>
+        </form>
+        <h3>Patients</h3>
+        <table id="patientsTable">
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Contact</th><th>Address</th><th>Assigned Doctor</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <h3>Doctors</h3>
+        <table id="doctorsTable">
+            <thead>
+                <tr><th>ID</th><th>Name</th><th>Specialty</th><th>Schedule</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <h3>Appointments</h3>
+        <table id="appointmentsTable">
+            <thead>
+                <tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </main>
+    <script src="../js/script.js"></script>
+    <script>
+        async function loadTables() {
+            const patients = await loadPatients();
+            const doctors = await loadDoctors();
+            const appointments = await loadAppointments();
+            const doctorMap = {};
+            doctors.forEach(d => doctorMap[d._id] = d.name);
+            const patientsTbody = document.querySelector('#patientsTable tbody');
+            patientsTbody.innerHTML = '';
+            patients.forEach(p => {
+                const doctorName = p.doctorId ? doctorMap[p.doctorId] || 'Unknown' : 'None';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${p._id}</td><td>${p.name}</td><td>${p.age}</td><td>${p.gender}</td><td>${p.contact}</td><td>${p.address}</td><td>${doctorName}</td>`;
+                patientsTbody.appendChild(tr);
+            });
+            const doctorsTbody = document.querySelector('#doctorsTable tbody');
+            doctorsTbody.innerHTML = '';
+            doctors.forEach(d => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${d._id}</td><td>${d.name}</td><td>${d.specialty}</td><td>${d.schedule}</td>`;
+                doctorsTbody.appendChild(tr);
+            });
+            const appointmentsTbody = document.querySelector('#appointmentsTable tbody');
+            appointmentsTbody.innerHTML = '';
+            appointments.forEach(a => {
+                const patientName = a.patientId ? a.patientId.name : 'Unknown';
+                const doctorName = a.doctorId ? a.doctorId.name : 'Unknown';
+                const tr = document.createElement('tr');
+                tr.innerHTML = `<td>${a._id}</td><td>${patientName}</td><td>${doctorName}</td><td>${a.date}</td><td>${a.time}</td><td>${a.status}</td>`;
+                appointmentsTbody.appendChild(tr);
+            });
+        }
+        loadTables();
+        document.getElementById('doctorForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const doctor = {
+                name: document.getElementById('docName').value,
+                specialty: document.getElementById('specialty').value,
+                schedule: document.getElementById('schedule').value
+            };
+            try {
+                await postData('/doctors', doctor);
+                showPopup('Doctor added successfully!');
+                this.reset();
+                loadTables();
+            } catch (err) {
+                showPopup('Error adding doctor');
+            }
+        });
+    </script>
+</body>
+</html>

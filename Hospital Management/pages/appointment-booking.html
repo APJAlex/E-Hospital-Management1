@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Booking - Hospital Management</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>CityCare+</h1>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="patient-registration.html">Registration</a>
+            <a href="doctor-schedules.html">Schedules</a>
+            <a href="appointment-booking.html">Booking</a>
+            <a href="admin-panel.html">Admin</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Appointment Booking</h2>
+        <form id="appointmentForm">
+            <label for="patient">Patient:</label>
+            <select id="patient" required>
+                <option value="">Select Patient</option>
+            </select>
+            <label for="doctor">Doctor:</label>
+            <select id="doctor" required>
+                <option value="">Select Doctor</option>
+            </select>
+            <label for="date">Date:</label>
+            <input type="date" id="date" required>
+            <label for="time">Time:</label>
+            <input type="time" id="time" required>
+            <button type="submit">Book Appointment</button>
+        </form>
+    </main>
+    <script src="../js/script.js"></script>
+    <script>
+        async function loadSelects() {
+            const patients = await loadPatients();
+            const doctors = await loadDoctors();
+            const patientSelect = document.getElementById('patient');
+            const doctorSelect = document.getElementById('doctor');
+            patients.forEach(p => {
+                const option = document.createElement('option');
+                option.value = p._id;
+                option.textContent = p.name;
+                patientSelect.appendChild(option);
+            });
+            doctors.forEach(d => {
+                const option = document.createElement('option');
+                option.value = d._id;
+                option.textContent = d.name;
+                doctorSelect.appendChild(option);
+            });
+        }
+        loadSelects();
+        document.getElementById('appointmentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const appointment = {
+                patientId: document.getElementById('patient').value,
+                doctorId: document.getElementById('doctor').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value,
+                status: 'Booked'
+            };
+            try {
+                await postData('/appointments', appointment);
+                showPopup('Appointment booked successfully!');
+                this.reset();
+            } catch (err) {
+                showPopup('Error booking appointment');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Status Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        .status {
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        .success {
+            color: green;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h1>Server Status Test</h1>
+    <div id="status" class="status">Testing server...</div>
+    <div id="details"></div>
+
+    <script>
+        async function testServer() {
+            const statusDiv = document.getElementById('status');
+            const detailsDiv = document.getElementById('details');
+
+            try {
+                const response = await fetch('/api/doctors');
+                if (response.ok) {
+                    const data = await response.json();
+                    statusDiv.textContent = 'Server is LIVE!';
+                    statusDiv.className = 'status success';
+                    detailsDiv.textContent = `Successfully connected. Found ${data.length} doctors.`;
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                statusDiv.textContent = 'Server is DOWN!';
+                statusDiv.className = 'status error';
+                detailsDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // Run the test when the page loads
+        window.onload = testServer;
+    </script>
+</body>
+</html>

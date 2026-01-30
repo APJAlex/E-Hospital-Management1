@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Schedules - Hospital Management</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <h1>CityCare+</h1>
+        <nav>
+            <a href="../index.html">Home</a>
+            <a href="patient-registration.html">Registration</a>
+            <a href="doctor-schedules.html">Schedules</a>
+            <a href="appointment-booking.html">Booking</a>
+            <a href="admin-panel.html">Admin</a>
+        </nav>
+    </header>
+    <main>
+        <h2>Doctor Schedules</h2>
+        <div id="schedules"></div>
+    </main>
+    <script src="../js/script.js"></script>
+    <script>
+        async function loadSchedules() {
+            const doctors = await loadDoctors();
+            const schedulesDiv = document.getElementById('schedules');
+            schedulesDiv.innerHTML = '';
+            if (doctors.length === 0) {
+                schedulesDiv.innerHTML = '<p>No doctors added yet.</p>';
+            } else {
+                doctors.forEach(doctor => {
+                    const div = document.createElement('div');
+                    div.innerHTML = `<h3>${doctor.name} (${doctor.specialty})</h3><p>Schedule: ${doctor.schedule}</p>`;
+                    schedulesDiv.appendChild(div);
+                });
+            }
+        }
+        loadSchedules();
+    </script>
+</body>
+</html>

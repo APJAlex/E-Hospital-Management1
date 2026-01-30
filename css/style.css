@@ -1,0 +1,235 @@
+body {
+    background: url("https://cdn.britannica.com/27/93827-050-A91D558F/Patient-dialysis-treatment.jpg") center / cover no-repeat, linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 15px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    z-index: 100;
+}
+
+header h1 {
+    color: #0a7cff;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+nav a {
+    margin-left: 10px;
+    text-decoration: none;
+    color: #222;
+    font-weight: 500;
+    position: relative;
+}
+
+nav a::after {
+    content: '';
+    width: 0;
+    height: 2px;
+    background: #0a7cff;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+main {
+    padding: 120px 2rem 2rem;
+}
+
+form {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+}
+
+input, select {
+    display: block;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 5px;
+    color: #fff;
+}
+
+select option {
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+}
+
+button {
+    background: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+}
+
+main h2 {
+    color: #fff;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+    z-index: 1000;
+    max-width: 300px;
+    text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+    header {
+        padding: 15px 40px;
+    }
+    nav a {
+        margin-left: 10px;
+        font-size: 15px;
+    }
+    main {
+        padding: 120px 1.5rem 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+    }
+    header h1 {
+        font-size: 22px;
+    }
+    nav {
+        display: flex;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: #0a7cff rgba(255,255,255,0.2);
+    }
+    nav a {
+        margin-left: 10px;
+        margin-bottom: 0;
+        font-size: 14px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+    main {
+        padding: 140px 1rem 1rem;
+    }
+    form {
+        max-width: 100%;
+        padding: 1rem;
+    }
+    input, select, button {
+        font-size: 16px; /* Prevent zoom on iOS */
+        padding: 0.75rem;
+    }
+    table {
+        font-size: 14px;
+        overflow-x: auto;
+        display: block;
+        white-space: nowrap;
+    }
+    th, td {
+        padding: 0.5rem;
+        min-width: 100px;
+    }
+    .popup {
+        max-width: 80%;
+        padding: 15px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 10px 15px;
+    }
+    header h1 {
+        font-size: 18px;
+    }
+    nav a {
+        margin-left: 5px;
+        font-size: 12px;
+    }
+    main {
+        padding: 150px 0.5rem 0.5rem;
+    }
+    form {
+        padding: 0.5rem;
+        margin: 0;
+    }
+    input, select, button {
+        margin: 0.25rem 0;
+        padding: 0.5rem;
+    }
+    table {
+        font-size: 12px;
+    }
+    th, td {
+        padding: 0.25rem;
+        min-width: 80px;
+    }
+    .popup {
+        max-width: 90%;
+        padding: 10px;
+        font-size: 12px;
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #f4f4f4;
+}
